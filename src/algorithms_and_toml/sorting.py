@@ -1,4 +1,7 @@
 """Elementary sorting algorithms that do not mutate their input."""
+
+from __future__ import annotations
+
 from collections.abc import Callable, Sequence
 from typing import TypeVar
 
@@ -17,6 +20,25 @@ def bubble_sort(values: Sequence[T], *, key: Callable[[T], object] | None = None
                 swapped = True
         if not swapped:
             break
+    return result
+
+
+def insertion_sort(values: Sequence[T], *, key: Callable[[T], object] | None = None) -> list[T]:
+    """Return values sorted with insertion sort (stable, O(n²))."""
+    result = list(values)
+    get_key = key if key is not None else (lambda item: item)
+
+    for index in range(1, len(result)):
+        value = result[index]
+        value_key = get_key(value)
+        position = index
+
+        # Shift larger values right to make room in the sorted prefix.
+        while position > 0 and get_key(result[position - 1]) > value_key:
+            result[position] = result[position - 1]
+            position -= 1
+        result[position] = value
+
     return result
 
 

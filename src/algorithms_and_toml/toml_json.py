@@ -26,10 +26,12 @@ def sort_arrays(value: Any) -> Any:
 
 
 def convert_toml(text: str) -> dict[str, Any]:
-    """Parse TOML; require three top-level fields and sort all arrays."""
+    """Parse TOML and validate the assignment's minimum data requirements."""
     document = tomllib.loads(text)
     if len(document) < 3:
         raise ValueError("TOML document must contain at least three top-level fields")
+    if not any(isinstance(value, list) for value in document.values()):
+        raise ValueError("TOML document must contain at least one top-level array")
     return sort_arrays(document)
 
 

@@ -1,6 +1,6 @@
 # Algorithms and TOML
 
-Учебный Python-проект: массив (список Python), односвязный список, дек, AVL-дерево, пузырьковая и быстрая сортировки, а также конвертер TOML в JSON.
+Учебный Python-проект: динамический массив, односвязный список, дек, AVL-дерево, пузырьковая сортировка, сортировка вставками и быстрая сортировка, а также конвертер TOML в JSON.
 
 ## Требования
 
@@ -19,7 +19,7 @@ python -m algorithms_and_toml.toml_json input.toml output.json
 ## Структура
 
 - `src/algorithms_and_toml/structures/` — динамический массив, связный список, двусторонняя очередь и AVL-дерево.
-- `src/algorithms_and_toml/sorting.py` — bubble sort и quicksort, возвращающие новые списки.
+- `src/algorithms_and_toml/sorting.py` — `bubble_sort`, `insertion_sort` и `quick_sort`, возвращающие новые списки. Все поддерживают `key`; пузырьковая сортировка и сортировка вставками сохраняют исходный порядок элементов с одинаковыми ключами.
 - `src/algorithms_and_toml/toml_json.py` — проверка документа TOML и преобразование в JSON.
 - `tests/` — модульные тесты.
 - `.github/workflows/ci.yml` — запуск тестов на Python 3.11–3.13 при push и pull request.
